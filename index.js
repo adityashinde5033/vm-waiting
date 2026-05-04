@@ -78,11 +78,11 @@ app.post('/send', async (req, res) => {
                   </div>
 
                   <div style="font-size:38px;line-height:1.1;font-weight:700;color:#ffffff;max-width:480px;">
-                    Build Android apps that can be rewritten anytime.
+                    Your personal invite to KetoyVM.
                   </div>
 
                   <div style="margin-top:18px;font-size:17px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:500px;">
-                    Thank you for joining the KetoyVM waitlist and being part of the future of shipping mobile app updates.
+                    Let’s get you set up with early access and walk through how it all works.
                   </div>
                 </td>
               </tr>
@@ -93,47 +93,61 @@ app.post('/send', async (req, res) => {
         <tr>
           <td style="padding:48px;">
             <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#111827;">
-              Hey ${name} from ${country} 👋,
+              Hello ${name} 👋,
             </p>
 
             <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              This is Aditya, Founder of Ketoy.
+              Thank you so much for showing interest in early access of KetoyVM 🙌
             </p>
 
             <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Thank you so much for showing interest in KetoyVM. We are building a new way for Android developers to ship updates, experiment faster, and change apps after install without waiting days for Play Store reviews.
+              I’m Aditya, the creator behind KetoyVM.
             </p>
 
-            <table width="100%" cellpadding="0" cellspacing="0" style="margin:36px 0;">
-              <tr>
-                <td style="padding:28px;border:1px solid #e5e7eb;border-radius:18px;background-color:#fafafa;">
-                  <div style="font-size:14px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">
-                    What makes KetoyVM different
-                  </div>
+            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
+              I’d love to personally invite you to our early access program. We’re building a new way for Android developers to ship updates faster, run experiments seamlessly, and modify apps after install without waiting days for Play Store reviews.
+            </p>
 
-                  <div style="font-size:16px;line-height:1.8;color:#374151;">
-                    Push App updates instantly. Launch feature flags faster. Change onboarding flows, experiments, collaborations, seasonal themes, and product experiences without forcing users to wait for a new app release.
-                  </div>
-                </td>
-              </tr>
-            </table>
+            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
+              Before we get you started, I’d like to have a quick 20-minute call with you. This will be a casual session where I’ll:
+            </p>
 
-            <table cellpadding="0" cellspacing="0" style="margin:0 0 36px 0;">
+            <ul style="margin:0 0 28px 18px;padding:0;font-size:16px;line-height:1.8;color:#374151;">
+              <li>Walk you through KetoyVM and how it works</li>
+              <li>Help you get clarity on setup and usage</li>
+              <li>Learn more about you and how you’re planning to use it</li>
+            </ul>
+
+            <table cellpadding="0" cellspacing="0" style="margin:0 0 22px 0;">
               <tr>
                 <td align="center" bgcolor="#111111" style="border-radius:14px;">
-                  <a href="https://vm.ketoy.dev" target="_blank" style="display:inline-block;padding:16px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">
-                    Explore KetoyVM
+                  <a href="https://calendar.app.google/NwdtXo4fsuiRmvuz9" target="_blank" style="display:inline-block;padding:16px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">
+                    Pick a time for our call
                   </a>
                 </td>
               </tr>
             </table>
 
             <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              You are currently on the waitlist while we get everything arranged for you. Once your setup is ready, we will personally reach out with the next steps.
+              You can pick a time that works best for your timezone, and we’ll connect:
+              <a href="https://calendar.app.google/NwdtXo4fsuiRmvuz9" target="_blank" style="color:#111111;text-decoration:none;">calendar.app.google/NwdtXo4fsuiRmvuz9</a>
+            </p>
+
+            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
+              Also, here’s the GitHub repo for KetoyVM:
+              <a href="https://github.com/ketoyDev/KetoyVM" target="_blank" style="color:#111111;text-decoration:none;">github.com/ketoyDev/KetoyVM</a>
+            </p>
+
+            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
+              Please give the repo a star, and we always welcome open source contributions.
+            </p>
+
+            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
+              Looking forward to meeting you!
             </p>
 
             <p style="margin:0 0 36px 0;font-size:17px;line-height:1.8;color:#374151;">
-              We are still early, and we want to make sure every developer who joins gets the right onboarding experience.
+              Thanks again for your interest 😊
             </p>
 
             <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:36px;">
@@ -156,7 +170,7 @@ app.post('/send', async (req, res) => {
 
             <div style="font-size:17px;line-height:1.8;color:#111827;">
               <div style="font-weight:600;">Aditya</div>
-              <div style="color:#6b7280;">Founder, Ketoy</div>
+              <div style="color:#6b7280;">Founder, Ketoy.</div>
             </div>
           </td>
         </tr>
