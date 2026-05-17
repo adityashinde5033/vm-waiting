@@ -46,7 +46,7 @@ function postJson(url, payload) {
   });
 }
 
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
 app.post('/send', async (req, res) => {
   const { to_email, name, country } = req.body || {};
@@ -63,122 +63,9 @@ app.post('/send', async (req, res) => {
       to: [to_email],
       subject: `Welcome to KetoyVM, ${name}!`,
       html: `
-        <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f3f4f6;padding:50px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-  <tr>
-    <td align="center">
-      <table width="620" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.08);">
-        
-        <tr>
-          <td style="padding:0;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#111111 0%,#1f2937 100%);">
-              <tr>
-                <td style="padding:50px 48px 42px 48px;">
-                  <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:18px;">
-                    KetoyVM Early Access
-                  </div>
-
-                  <div style="font-size:38px;line-height:1.1;font-weight:700;color:#ffffff;max-width:480px;">
-                    Your personal invite to KetoyVM.
-                  </div>
-
-                  <div style="margin-top:18px;font-size:17px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:500px;">
-                    Let’s get you set up with early access and walk through how it all works.
-                  </div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding:48px;">
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#111827;">
-              Hello ${name} 👋,
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Thank you so much for showing interest in early access of KetoyVM 🙌
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              I’m Aditya, the creator behind KetoyVM.
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              I’d love to personally invite you to our early access program. We’re building a new way for Android developers to ship updates faster, run experiments seamlessly, and modify apps after install without waiting days for Play Store reviews.
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Before we get you started, I’d like to have a quick 20-minute call with you. This will be a casual session where I’ll:
-            </p>
-
-            <ul style="margin:0 0 28px 18px;padding:0;font-size:16px;line-height:1.8;color:#374151;">
-              <li>Walk you through KetoyVM and how it works</li>
-              <li>Help you get clarity on setup and usage</li>
-              <li>Learn more about you and how you’re planning to use it</li>
-            </ul>
-
-            <table cellpadding="0" cellspacing="0" style="margin:0 0 22px 0;">
-              <tr>
-                <td align="center" bgcolor="#111111" style="border-radius:14px;">
-                  <a href="https://calendar.app.google/NwdtXo4fsuiRmvuz9" target="_blank" style="display:inline-block;padding:16px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">
-                    Pick a time for our call
-                  </a>
-                </td>
-              </tr>
-            </table>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              You can pick a time that works best for your timezone, and we’ll connect:
-              <a href="https://calendar.app.google/NwdtXo4fsuiRmvuz9" target="_blank" style="color:#111111;text-decoration:none;">calendar.app.google/NwdtXo4fsuiRmvuz9</a>
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Also, here’s the GitHub repo for KetoyVM:
-              <a href="https://github.com/ketoyDev/KetoyVM" target="_blank" style="color:#111111;text-decoration:none;">github.com/ketoyDev/KetoyVM</a>
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Please give the repo a star, and we always welcome open source contributions.
-            </p>
-
-            <p style="margin:0 0 24px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Looking forward to meeting you!
-            </p>
-
-            <p style="margin:0 0 36px 0;font-size:17px;line-height:1.8;color:#374151;">
-              Thanks again for your interest 😊
-            </p>
-
-            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:36px;">
-              <tr>
-                <td style="padding:28px;background-color:#f9fafb;border-radius:18px;border:1px solid #e5e7eb;">
-                  <div style="font-size:15px;font-weight:600;color:#111827;margin-bottom:12px;">
-                    One quick question
-                  </div>
-
-                  <div style="font-size:16px;line-height:1.8;color:#4b5563;">
-                    What brought you to KetoyVM, and how are you planning to try it?
-                  </div>
-
-                  <div style="margin-top:12px;font-size:16px;line-height:1.8;color:#4b5563;">
-                    Just hit reply and let me know. I read and reply to every email personally.
-                  </div>
-                </td>
-              </tr>
-            </table>
-
-            <div style="font-size:17px;line-height:1.8;color:#111827;">
-              <div style="font-weight:600;">Aditya</div>
-              <div style="color:#6b7280;">Founder, Ketoy.</div>
-            </div>
-          </td>
-        </tr>
-
-      </table>
-    </td>
-  </tr>
-</table>
+        <p style="font-size:16px;line-height:1.6;color:#111111;margin:0;word-break:break-word;overflow-wrap:anywhere;">
+          Thanks for contacting the Ketoy Support, your query: ${country} has been recorded, and our team will get back to you in 1-2 days.
+        </p>
       `,
     });
 
