@@ -46,7 +46,7 @@ function postJson(url, payload) {
   });
 }
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '50kb' }));
 
 app.post('/send', async (req, res) => {
   const { to_email, name, country } = req.body || {};
