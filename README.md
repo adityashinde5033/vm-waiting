@@ -4,10 +4,8 @@ Node.js + Express API for the waitlist flow.
 
 ## Features
 
-- POST /send endpoint
-- Sends email via Resend
-- Also sends payload to Google Apps Script
-- Returns success if Resend succeeds, even if Google Apps Script fails
+- POST /send endpoint — waitlist signup, sends email via Resend + Google Apps Script
+- POST /issue endpoint — issue submission, forwards query to aditya@ketoy.dev
 
 ## Local Run
 
@@ -78,3 +76,40 @@ git remote set-url origin https://github.com/adityashinde5033/vm-waiting.git
 ## API Contract
 
 See SEND_ROUTE_USAGE.md for request/response examples.
+
+### POST /issue
+
+Accepts a support query and forwards it to aditya@ketoy.dev.
+
+**Request body:**
+
+```json
+{
+  "email": "user@example.com",
+  "name": "Jane Doe",
+  "query": "My VM is stuck on provisioning."
+}
+```
+
+**Success response (200):**
+
+```json
+{
+  "message": "Issue submitted successfully",
+  "data": { "id": "..." }
+}
+```
+
+**Error responses:**
+
+- `400` — missing `email`, `name`, or `query`
+- `502` — Resend API error
+- `500` — unexpected server error
+
+**curl example:**
+
+```bash
+curl -X POST http://localhost:3000/issue \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","name":"Jane Doe","query":"My VM is stuck."}'
+```

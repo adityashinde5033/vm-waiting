@@ -119,6 +119,40 @@ app.post('/send', async (req, res) => {
   }
 });
 
+app.post('/issue', async (req, res) => {
+  const { email, name, query } = req.body || {};
+
+  if (!email || !name || !query) {
+    return res.status(400).json({
+      error: 'Missing required fields: email, name, query',
+    });
+  }
+
+  try {
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL,
+      to: ['aditya@ketoy.dev'],
+      subject: `Issue Submission from ${name}`,
+      html: `
+        <p style="font-size:16px;line-height:1.6;color:#111111;margin:0 0 12px;"><strong>Name:</strong> ${name}</p>
+        <p style="font-size:16px;line-height:1.6;color:#111111;margin:0 0 12px;"><strong>Email:</strong> ${email}</p>
+        <p style="font-size:16px;line-height:1.6;color:#111111;margin:0;"><strong>Query:</strong> ${query}</p>
+      `,
+    });
+
+    if (error) {
+      return res.status(502).json({ error });
+    }
+
+    return res.status(200).json({ message: 'Issue submitted successfully', data });
+  } catch (err) {
+    return res.status(500).json({
+      error: 'Failed to send issue email',
+      details: err.message,
+    });
+  }
+});
+
 if (require.main === module) {
   app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
